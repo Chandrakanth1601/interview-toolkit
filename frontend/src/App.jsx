@@ -5,6 +5,7 @@ import LandingPage from './pages/LandingPage'
 import Dashboard from './pages/Home/Dashboard'
 import InterviewPrep from './pages/InterviewPrep/components/InterviewPrep'
 import UserProvider from './context/UserContext'
+import CodeEditorPage from './pages/CodeEditor/components/CodeEditorPage'
 
 const App = () => {
   return (
@@ -13,9 +14,9 @@ const App = () => {
         <Router>
           <Routes>
             <Route path="/" element={<LandingPage />} />
-
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/interview-prep/:sessionId" element={<InterviewPrep />} />
+            <Route path="/code-editor" element={<CodeEditorPage/>}/>
           </Routes>
         </Router>
 

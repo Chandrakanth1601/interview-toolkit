@@ -8,6 +8,7 @@ import SignUp from './Auth/SignUp';
 import { UserContext } from '../context/UserContext';
 import { ProfileInfoCard } from '../components/Cards/ProfileInfoCard';
 import logo from '../assets/Hero_IMG.png'
+
 const LandingPage = () => {
     const {user}=useContext(UserContext);
     const navigate=useNavigate();
@@ -24,14 +25,16 @@ const LandingPage = () => {
     };
 
     return (
-        <div className='bg-[#FFFCEF]'>
+        <div className='bg-[#FF9324]'>
             <div className='w-full min-h-full bg-[#FFFCEF]'>
                 <div className='w-[500px] h-[500px] bg-amber-200/20 blur-[65px] absolute top-0 left-0'/>
 
                 <div className='container mx-auto px-4 pt-6 pb-[200px] relative z-10'>
                     <header className='flex justify-between items-center mb-16'>
                         <div className='text-xl text-black font-bold'>Interview Prep AI</div>
-                        <div>Code Editor</div>
+                        <button className='px-4 py-2 rounded-md bg-black text-white hover:bg-gray-800 transition' 
+                        onClick={()=>navigate('/code-editor')}
+                        >Code Editor</button>
                         <div>Resume Matcher</div>
                         {user ? ( <ProfileInfoCard/>) : 
                         (<button className='bg-gradient-to-r from-[#FF9324] to-[#e99a4b] text-sm 
@@ -152,4 +155,4 @@ const LandingPage = () => {
     )
 }
 
-export default LandingPage
+export default LandingPage;
