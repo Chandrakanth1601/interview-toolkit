@@ -16,6 +16,7 @@ const LandingPage = () => {
     const [openAuthModal, setOpenAuthModal] = useState(false);
     const [currentPage, setCurrentPage] = useState('login');
 
+
     const handleCTA = () => {
         if(!user){
             setOpenAuthModal(true)
@@ -35,7 +36,7 @@ const LandingPage = () => {
                         <button className='px-4 py-2 rounded-md bg-black text-white hover:bg-gray-800 transition' 
                         onClick={()=>navigate('/code-editor')}
                         >Code Editor</button>
-                        <div>Resume Matcher</div>
+                        <div className='text-white'>Resume Matcher</div>
                         {user ? ( <ProfileInfoCard/>) : 
                         (<button className='bg-gradient-to-r from-[#FF9324] to-[#e99a4b] text-sm 
                         font-semibold text-white px-7 py-2.5 rounded-full hover:bg-black hover:text-white
@@ -44,7 +45,6 @@ const LandingPage = () => {
                             Login / SignUp
                         </button>)}
 
-                        
                     </header>
 
                     {/* Hero Section */}

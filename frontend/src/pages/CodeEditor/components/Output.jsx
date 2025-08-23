@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Box, Button, Text, useToast } from "@chakra-ui/react";
+import { Box, Button, Text, useToast, VStack, useColorModeValue } from "@chakra-ui/react";
 import { executeCode } from "../api";
 
 const Output = ({ editorRef, language }) => {
@@ -7,6 +7,9 @@ const Output = ({ editorRef, language }) => {
   const [output, setOutput] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
+
+  const panelBg = useColorModeValue("white", "gray.800");
+  const borderColor = useColorModeValue("gray.300", "gray.600");
 
   const runCode = async () => {
     const sourceCode = editorRef.current.getValue();
@@ -30,32 +33,43 @@ const Output = ({ editorRef, language }) => {
   };
 
   return (
-    <Box w="50%">
-      <Text mb={2} fontSize="lg">
-        Output
-      </Text>
+    <VStack
+      flex="1"
+      spacing={4}
+      align="stretch"
+      p={4}
+      bg={panelBg}
+      borderRadius="2xl"
+      shadow="md"
+      border="1px solid"
+      borderColor={borderColor}
+    >
       <Button
-        variant="outline"
         colorScheme="green"
-        mb={4}
+        alignSelf="flex-start"
         isLoading={isLoading}
         onClick={runCode}
       >
         Run Code
       </Button>
+
       <Box
-        height="75vh"
-        p={2}
-        color={isError ? "red.400" : ""}
+        flex="1"
+        p={3}
         border="1px solid"
-        borderRadius={4}
-        borderColor={isError ? "red.500" : "#333"}
+        borderRadius="md"
+        borderColor={isError ? "red.500" : borderColor}
+        color={isError ? "red.400" : ""}
+        fontFamily="monospace"
+        fontSize="sm"
+        overflowY="auto"
       >
         {output
           ? output.map((line, i) => <Text key={i}>{line}</Text>)
           : 'Click "Run Code" to see the output here'}
       </Box>
-    </Box>
+    </VStack>
   );
 };
+
 export default Output;

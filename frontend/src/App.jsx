@@ -1,11 +1,12 @@
-import { BrowserRouter as Router,Routes,Route } from 'react-router-dom'
-import { Toaster } from 'react-hot-toast' 
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { Toaster } from 'react-hot-toast';
 
-import LandingPage from './pages/LandingPage'
-import Dashboard from './pages/Home/Dashboard'
-import InterviewPrep from './pages/InterviewPrep/components/InterviewPrep'
-import UserProvider from './context/UserContext'
-import CodeEditorPage from './pages/CodeEditor/components/CodeEditorPage'
+import LandingPage from './pages/LandingPage';
+import Dashboard from './pages/Home/Dashboard';
+import InterviewPrep from './pages/InterviewPrep/components/InterviewPrep';
+import UserProvider from './context/UserContext';
+import CodeEditorPage from './pages/CodeEditor/components/CodeEditorPage';
+import { Box } from '@chakra-ui/react';
 
 const App = () => {
   return (
@@ -16,22 +17,28 @@ const App = () => {
             <Route path="/" element={<LandingPage />} />
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/interview-prep/:sessionId" element={<InterviewPrep />} />
-            <Route path="/code-editor" element={<CodeEditorPage/>}/>
+            <Route
+              path="/code-editor"
+              element={
+                <Box>
+                  <CodeEditorPage />
+                </Box>
+              }
+            />
           </Routes>
         </Router>
 
         <Toaster
-        toastOptions={{
-          className:"",
-          style:{
-            fontSize:"13px"
-          }
-        }}
+          toastOptions={{
+            className: '',
+            style: {
+              fontSize: '13px',
+            },
+          }}
         />
       </div>
     </UserProvider>
-  )
-}
+  );
+};
 
 export default App;
-
