@@ -7,6 +7,7 @@ import InterviewPrep from './pages/InterviewPrep/components/InterviewPrep';
 import UserProvider from './context/UserContext';
 import CodeEditorPage from './pages/CodeEditor/components/CodeEditorPage';
 import { Box } from '@chakra-ui/react';
+import ResumeAnalyzer from './pages/Resume/ResumeAnalyzer';
 
 const App = () => {
   return (
@@ -17,14 +18,14 @@ const App = () => {
             <Route path="/" element={<LandingPage />} />
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/interview-prep/:sessionId" element={<InterviewPrep />} />
-            <Route
-              path="/code-editor"
-              element={
+            <Route path="/code-editor" element={
                 <Box>
                   <CodeEditorPage />
                 </Box>
-              }
-            />
+              }/>
+            <Route path='/resume-analyzer' element={<Box>
+              <ResumeAnalyzer />
+            </Box>} />
           </Routes>
         </Router>
 

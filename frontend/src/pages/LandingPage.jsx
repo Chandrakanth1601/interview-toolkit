@@ -36,7 +36,7 @@ const LandingPage = () => {
                         <button className='px-4 py-2 rounded-md bg-black text-white hover:bg-gray-800 transition' 
                         onClick={()=>navigate('/code-editor')}
                         >Code Editor</button>
-                        <div className='text-white'>Resume Matcher</div>
+                        <button className="px-4 py-2 rounded-md bg-primary text-white" onClick={() => navigate('/resume-analyzer')}>Resume Analyzer</button>
                         {user ? ( <ProfileInfoCard/>) : 
                         (<button className='bg-gradient-to-r from-[#FF9324] to-[#e99a4b] text-sm 
                         font-semibold text-white px-7 py-2.5 rounded-full hover:bg-black hover:text-white
